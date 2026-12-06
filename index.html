@@ -142,7 +142,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <div><label>Midabka</label><div class="seg" data-k="acc"><button data-v="v"><i class="sw" style="background:#8f82ff"></i>Binafsig</button><button data-v="o"><i class="sw" style="background:#3b82f6"></i>Buluug</button><button data-v="g"><i class="sw" style="background:#10b981"></i>Cagaar</button><button data-v="s"><i class="sw" style="background:#f97316"></i>Liin</button></div></div>
 <div><label>Animation</label><div class="seg" data-k="motion"><button data-v="on">Shid</button><button data-v="off">Demi</button></div></div>
 <button class="btn p" id="vx">Dhammaad</button></div></div>
-<div class="dr" id="dr"><div style="max-width:640px;margin:0 auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 style="font-size:1.6rem">⚙️ Admin Settings</h3><button class="btn" id="dx">Xir</button></div><div class="tabs" id="dt"></div><div id="db"></div><div id="dm" role="status" style="color:var(--a);font-weight:600;min-height:1.4em"></div><div class="act"><button class="btn p" id="ds">Kaydi isbeddelada</button></div></div></div>
+<div class="dr" id="dr"><div style="max-width:640px;margin:0 auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 style="font-size:1.6rem">⚙️ Admin Settings</h3><button class="btn" id="dx">Xir</button></div><div class="tabs" id="dt"></div><div id="db"></div><div id="dm" role="status" style="color:var(--a);font-weight:600;min-height:1.4em"></div><label style="display:flex;gap:10px;align-items:center;margin:10px 0;font-size:.9rem"><input type="checkbox" id="dn" checked style="width:20px;height:20px;padding:0;flex:none">Ogeysii dadka is-diiwaangeliyay marka wax cusub la daabaco</label><div class="act"><button class="btn p" id="ds">Kaydi isbeddelada</button></div></div></div>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},Q=function(s){return document.querySelectorAll(s)};
@@ -152,7 +152,7 @@ var DEF={roles:['Horumariye','Falanqeeye','Qoraa'],cta:'Akhri fikradahayga',abou
 about:"Magacaygu waa Abdikadir Mohamud. Waxaan ahay horumariye, falanqeeye iyo qoraa, isla markaana ka mid ah ardayda Soomaaliyeed. Waxaan leeyahay himilooyin fog iyo yoolal waaweyn oo aan hiigsanayo, anigoo ku dadaalaya inaan ku gaaro aqoon, dadaal iyo dulqaad.\n\nWaxaan aaminsanahay in mustaqbalka qofku ku dhismo dadaalka uu maanta bixiyo, go’aannada uu qaato iyo aqoonta uu kasbado. Safarkayga waxbarasho iyo kan horumarineed weli wuu socdaa, waxaana hiigsanayaa mustaqbal ka wanaagsan maanta, anigoo rajaynaya inaan maalin uun noqdo qof wax ku biiriya horumarka bulshadiisa, dalkiisa iyo caalamkaba.",
 topics:['Tiknoolajiyad','Taariikh','Dhisid'],
 values:[{t:'Tayo',s:'Shaqo yar oo fiican ayaa ka wanaagsan shaqo badan oo liidata.',d:'Waxaan door bidaa inaan wax yar si fiican u dhammeeyo, halkii aan wax badan bilaabi lahaa oo aan dhammaystirin. Shaqada tayada leh ayaa waarta.'},{t:'Caddayn',s:'Fikrad kasta waan tijaabiyaa kahor intaan aamino.',d:'Waxaan weydiiyaa: maxay u shaqaynaysaa, maxaa caddayn u ah? Caddaymaha ayaan raacaa, ma aha codka ugu sarreeya.'},{t:'Mustaqbal',s:'Waxaan dhisayaa wax Soomaaliya iyo dadkeeda anfaca.',d:'Hadafkaygu waa tiknoolajiyad, aqoon iyo fursado ay dadku si fudud u gaadhi karaan, oo mustaqbalka dalka wax ka beddela.'}],
-books:[],posts:[],projects:[]};
+books:[],posts:[],projects:[],wkey:''};
 var C=cl(DEF),E=null,pw='',filt='',tab='guud';
 try{pw=sessionStorage.getItem('pw')||''}catch(e){}
 var r=document.documentElement,tb=$('th');
@@ -197,7 +197,7 @@ var LS={values:{n:'Qiyam',f:[['t','Cinwaanka','i'],['s','Sharaxaad gaaban','i'],
 books:{n:'Buug',f:[['t','Magaca buugga','i'],['a','Qoraaga','i'],['n','Fikradaada ku saabsan buugga','t']],b:{t:'',a:'',n:''}},
 posts:{n:'Qoraal',f:[['t','Cinwaanka','i'],['g','Mowduuca','s'],['b','Qoraalka','t']],b:{t:'',g:'',b:''}},
 projects:{n:'Mashruuc',f:[['t','Magaca mashruuca','i'],['g','Nooca (Web, App...)','i'],['d','Sharaxaad','t'],['l','Link (ikhtiyaari)','i']],b:{t:'',g:'',d:'',l:''}}};
-function openD(){E=cl(C);tab='guud';$('dm').textContent='';$('dr').classList.add('o');draw()}
+function openD(){E=cl(C);tab='guud';$('dm').textContent='';$('dr').classList.add('o');draw();post({action:'stats'}).then(function(d){$('dm').textContent='Is-diiwaangelayaasha: '+d.subs}).catch(function(){})}
 function fld(lab,val,k,set,opts){var w=document.createElement('div');w.innerHTML='<label>'+lab+'</label>';var x=document.createElement(k==='t'?'textarea':k==='s'?'select':'input');if(k==='s'){var l=opts.slice();if(val&&l.indexOf(val)<0)l.push(val);l.forEach(function(o){var p=document.createElement('option');p.textContent=o;x.appendChild(p)});if(!val)set(l[0]||'')}if(k==='t')x.rows=5;x.value=val||(k==='s'?(opts[0]||''):'');x.oninput=x.onchange=function(){set(x.value)};w.appendChild(x);return w}
 function lines(v){return v.split('\n').map(function(z){return z.trim()}).filter(Boolean)}
 function draw(){var t=$('dt'),b=$('db');t.innerHTML='';b.innerHTML='';
@@ -206,22 +206,27 @@ if(tab==='guud'){b.appendChild(fld('Xirfadahaaga (mid halkii sadar)',E.roles.joi
 b.appendChild(fld('Qoraalka badhanka koowaad',E.cta,'i',function(v){E.cta=v}));
 b.appendChild(fld('Cinwaanka qaybta "Ku saabsan"',E.aboutH,'i',function(v){E.aboutH=v}));
 var ab=fld('Qoraalka "Ku saabsan" (u kala saar cunto banaan)',E.about,'t',function(v){E.about=v});ab.querySelector('textarea').rows=12;b.appendChild(ab);
-b.appendChild(fld('Mowduucyada (mid halkii sadar)',E.topics.join('\n'),'t',function(v){E.topics=lines(v)}));return}
+b.appendChild(fld('Mowduucyada (mid halkii sadar)',E.topics.join('\n'),'t',function(v){E.topics=lines(v)}));b.appendChild(fld('Web3Forms Access Key (si fariimaha Gmail-kaaga ugu soo dhacaan)',E.wkey||'','i',function(v){E.wkey=v.trim()}));return}
 var L=LS[tab],ar=E[tab],a=document.createElement('button');a.className='btn p';a.textContent='+ Ku dar '+L.n;a.style.marginBottom='14px';
 a.onclick=function(){var n=cl(L.b);if(tab==='posts')n.g=E.topics[0]||'';if(tab==='posts')ar.unshift(n);else ar.push(n);draw()};b.appendChild(a);
 if(!ar.length){var p=document.createElement('p');p.style.color='var(--muted)';p.textContent='Weli wax lama soo gelin.';b.appendChild(p)}
 ar.forEach(function(it,i){var bx=document.createElement('div');bx.className='itm';
 L.f.forEach(function(f){bx.appendChild(fld(f[1],it[f[0]],f[2],function(v){it[f[0]]=v},E.topics))});
 var d=document.createElement('button');d.className='btn';d.textContent='Tirtir';d.onclick=function(){if(confirm('Ma tirtirtaa?')){ar.splice(i,1);draw()}};bx.appendChild(d);b.appendChild(bx)})}
-$('ds').onclick=function(){$('dm').textContent='Waa la kaydinayaa...';post({content:E}).then(function(){C=cl(E);render();$('dm').textContent='La kaydiyay ✓'}).catch(function(e){$('dm').textContent=e.message})};
+$('ds').onclick=function(){$('dm').textContent='Waa la kaydinayaa...';post({content:E,notify:$('dn').checked}).then(function(d){C=cl(E);render();$('dm').textContent='La kaydiyay ✓'+(d.sent?' · Ogeysiis loo diray '+d.sent+' qof':'')}).catch(function(e){$('dm').textContent=e.message})};
 var VS={theme:'auto',size:'m',acc:'v',motion:'on'},oT=null;try{oT=localStorage.getItem('theme');var sv=localStorage.getItem('vs');if(sv)VS=Object.assign(VS,JSON.parse(sv));else if(oT)VS.theme=oT}catch(e){}
 function vsave(){try{localStorage.setItem('vs',JSON.stringify(VS))}catch(e){}}
 function vapply(){if(VS.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',VS.theme);r.style.fontSize={s:'92%',m:'100%',l:'115%'}[VS.size]||'100%';if(VS.acc==='v')r.removeAttribute('data-acc');else r.setAttribute('data-acc',VS.acc);r.setAttribute('data-motion',VS.motion);paint();Q('#vm .seg button').forEach(function(b){b.classList.toggle('on',VS[b.parentNode.dataset.k]===b.dataset.v)})}
 Q('#vm .seg button').forEach(function(b){b.onclick=function(){VS[b.parentNode.dataset.k]=b.dataset.v;vsave();vapply()}});
 $('vs').onclick=function(){vapply();$('vm').classList.add('o')};$('vx').onclick=function(){$('vm').classList.remove('o')};vapply();
-function nf(f,ok){f.onsubmit=function(e){e.preventDefault();var b=f.querySelector('button[type=submit]'),t=b.textContent;b.disabled=true;b.textContent='Waa la dirayaa...';fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(function(x){if(!x.ok)throw 0;ok(f,b)}).catch(function(){b.disabled=false;b.textContent=t;alert('Cilad ayaa dhacday, fadlan isku day mar kale.')})}}
+function nf(f,ok){f.onsubmit=function(e){e.preventDefault();var b=f.querySelector('button[type=submit]'),t=b.textContent,fd=new FormData(f);b.disabled=true;b.textContent='Waa la dirayaa...';
+var a=fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString()}).then(function(x){return x.ok}).catch(function(){return false});
+var o=Object.fromEntries(fd);delete o['form-name'];delete o['bot-field'];o.access_key=C.wkey;o.subject='Website: '+(fd.get('subject')||fd.get('form-name'));
+var fs=Object.fromEntries(fd);delete fs['form-name'];delete fs['bot-field'];fs._subject=o.subject;fs._template='table';fs._captcha='false';
+var w=C.wkey?fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(o)}).then(function(x){return x.ok}).catch(function(){return false}):fetch('https://formsubmit.co/ajax/abdiqaadir259@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(fs)}).then(function(x){return x.ok}).catch(function(){return false});
+Promise.all([a,w]).then(function(r){if(r[0]||r[1])ok(f,b);else{b.disabled=false;b.textContent=t;alert('Cilad ayaa dhacday, fadlan isku day mar kale.')}})}}
 nf($('cf'),function(f,b){$('msg').textContent='Mahadsanid! Fariintaada waa la helay, waan kuu soo jawaabi doonaa.';f.reset();b.disabled=false;b.textContent='Dir fariinta →'});
-nf($('sf'),function(f,b){b.textContent='Waa lagu diiwaangeliyay ✓';f.reset()});
+$('sf').onsubmit=function(e){e.preventDefault();var f=this,b=f.querySelector('button'),t=b.textContent;b.disabled=true;b.textContent='Waa la diiwaangelinayaa...';fetch('/api/content',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'subscribe',email:f.email.value})}).then(function(x){if(!x.ok)throw 0;b.textContent='Waa lagu diiwaangeliyay ✓';f.reset();b.disabled=false;setTimeout(function(){b.textContent=t},4000)}).catch(function(){b.disabled=false;b.textContent=t;alert('Cilad ayaa dhacday, fadlan isku day mar kale.')})};
 })();
 </script>
 </body>
