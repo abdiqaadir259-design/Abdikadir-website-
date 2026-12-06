@@ -124,12 +124,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 <section><div class="wrap"><div class="sign rv">
 <div><h2>La soco qoraallada cusub.</h2><p>Gali email-kaaga si aad u hesho war marka qoraal ama mashruuc cusub la daabaco.</p></div>
-<form class="sf" id="sf"><input type="email" required placeholder="Email-kaaga" aria-label="Email"><button class="btn" type="submit">Is-diiwaangeli</button></form>
+<form class="sf" id="sf" name="subscribe" method="POST" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="form-name" value="subscribe"><p hidden><label>Ha buuxin: <input name="bot-field"></label></p><input name="email" type="email" required placeholder="Email-kaaga" aria-label="Email"><button class="btn" type="submit">Is-diiwaangeli</button></form>
 </div></div></section>
 
 <section id="xiriir"><div class="wrap ct">
 <div class="rv"><div class="eb">Xiriir</div><h2>Aan wada <em>hadalno.</em></h2><p>Su'aal, fikrad, iyo wadashaqeyn dhammaantood waan soo dhaweynayaa. Foomka ayaa si toos ah iigu imaanaya.</p></div>
-<form class="c rv" id="cf"><input required placeholder="Magacaaga"><input type="email" required placeholder="Email-kaaga"><input required placeholder="Mawduuca"><textarea rows="5" required placeholder="Fariintaada"></textarea>
+<form class="c rv" id="cf" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="form-name" value="contact"><p hidden><label>Ha buuxin: <input name="bot-field"></label></p><input name="name" required placeholder="Magacaaga"><input name="email" type="email" required placeholder="Email-kaaga"><input name="subject" required placeholder="Mawduuca"><textarea name="message" rows="5" required placeholder="Fariintaada"></textarea>
 <button class="btn p" type="submit" style="justify-self:start">Dir fariinta →</button><div id="msg" role="status"></div></form>
 </div></section>
 </main>
@@ -219,8 +219,9 @@ function vsave(){try{localStorage.setItem('vs',JSON.stringify(VS))}catch(e){}}
 function vapply(){if(VS.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',VS.theme);r.style.fontSize={s:'92%',m:'100%',l:'115%'}[VS.size]||'100%';if(VS.acc==='v')r.removeAttribute('data-acc');else r.setAttribute('data-acc',VS.acc);r.setAttribute('data-motion',VS.motion);paint();Q('#vm .seg button').forEach(function(b){b.classList.toggle('on',VS[b.parentNode.dataset.k]===b.dataset.v)})}
 Q('#vm .seg button').forEach(function(b){b.onclick=function(){VS[b.parentNode.dataset.k]=b.dataset.v;vsave();vapply()}});
 $('vs').onclick=function(){vapply();$('vm').classList.add('o')};$('vx').onclick=function(){$('vm').classList.remove('o')};vapply();
-$('cf').onsubmit=function(e){e.preventDefault();$('msg').textContent='Mahadsanid! Fariintaada waa la helay.';this.reset()};
-$('sf').onsubmit=function(e){e.preventDefault();this.querySelector('button').textContent='Waa lagu diiwaangeliyay ✓';this.reset()};
+function nf(f,ok){f.onsubmit=function(e){e.preventDefault();var b=f.querySelector('button[type=submit]'),t=b.textContent;b.disabled=true;b.textContent='Waa la dirayaa...';fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(function(x){if(!x.ok)throw 0;ok(f,b)}).catch(function(){b.disabled=false;b.textContent=t;alert('Cilad ayaa dhacday, fadlan isku day mar kale.')})}}
+nf($('cf'),function(f,b){$('msg').textContent='Mahadsanid! Fariintaada waa la helay, waan kuu soo jawaabi doonaa.';f.reset();b.disabled=false;b.textContent='Dir fariinta →'});
+nf($('sf'),function(f,b){b.textContent='Waa lagu diiwaangeliyay ✓';f.reset()});
 })();
 </script>
 </body>
