@@ -133,7 +133,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <button class="btn p" type="submit" style="justify-self:start">Dir fariinta →</button><div id="msg" role="status"></div></form>
 </div></section>
 </main>
-<footer><div class="wrap"><span>© 2026 Abdikadir Mohamud</span><span><button id="adm" class="lk" style="margin-left:0">Admin</button></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Abdikadir Mohamud</span><span></span></div></footer>
 <button class="btn p fab" id="fab">⚙️ Admin</button>
 <div class="md" id="md"><div class="bx"><h3 style="font-size:1.5rem">Gal Admin</h3><input id="mp" type="password" placeholder="Password-ka admin-ka" autocomplete="current-password"><div id="mm" role="status"></div><div class="cta"><button class="btn p" id="mpub">Gal</button><button class="btn" id="mx">Xir</button></div></div></div>
 <div class="md" id="vm"><div class="bx"><h3 style="font-size:1.5rem">⚙️ Settings</h3>
@@ -185,7 +185,10 @@ fetch('/api/content').then(function(x){return x.ok?x.json():{}}).then(function(d
 render();
 function admin(){document.body.classList.add('adm')}if(pw)admin();
 function post(o){o.password=pw;return fetch('/api/content',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(x){if(x.status===401){pw='';throw new Error('Password-ku waa khalad.')}if(!x.ok)throw new Error('Cilad ayaa dhacday.');return x.json()})}
-$('adm').onclick=function(){if(pw)openD();else{$('mm').textContent='';$('md').classList.add('o')}};
+function openAdmin(){if(pw)openD();else{$('mm').textContent='';$('md').classList.add('o')}}
+function chk(){if(location.hash==='#admin-abdi'){history.replaceState(null,'',location.pathname);openAdmin()}}
+chk();window.addEventListener('hashchange',chk);
+var lt=0,lc=0;document.querySelector('.logo').addEventListener('click',function(e){var n=Date.now();lc=n-lt<900?lc+1:1;lt=n;if(lc>=5){lc=0;e.preventDefault();openAdmin()}});
 $('mx').onclick=function(){$('md').classList.remove('o')};
 $('mpub').onclick=function(){pw=$('mp').value;if(!pw)return;$('mm').textContent='Waa la hubinayaa...';post({}).then(function(){try{sessionStorage.setItem('pw',pw)}catch(e){}admin();$('md').classList.remove('o');openD()}).catch(function(e){$('mm').textContent=e.message})};
 $('fab').onclick=openD;$('dx').onclick=function(){$('dr').classList.remove('o')};
